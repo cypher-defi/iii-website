@@ -110,19 +110,19 @@ function PartnerTile({ name, website, logo, invertOnly }: Partner) {
               alt=''
               width={160}
               height={48}
-              className={`h-auto max-h-12 w-auto max-w-full object-contain opacity-50 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+              className={`h-auto max-h-12 w-auto max-w-full object-contain opacity-80 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
                 invertOnly
                   ? "invert grayscale group-hover:grayscale-0"
                   : "brightness-0 invert"
               }`}
             />
           </span>
-          <span className='text-xs font-medium leading-4 text-white/50 break-words transition-colors duration-300 group-hover:text-white group-focus-visible:text-white'>
+          <span className='text-xs font-medium leading-4 text-white/60 break-words transition-colors duration-300 group-hover:text-white group-focus-visible:text-white'>
             {name}
           </span>
         </>
       ) : (
-        <span className='text-base md:text-lg font-bold leading-tight tracking-tight text-white/50 break-words transition-colors duration-300 group-hover:text-white group-focus-visible:text-white'>
+        <span className='text-base md:text-lg font-bold leading-tight tracking-tight text-white/60 break-words transition-colors duration-300 group-hover:text-white group-focus-visible:text-white'>
           {name}
         </span>
       )}
@@ -141,7 +141,7 @@ export default function RepresentationBanner() {
       <div className='max-w-[1400px] mx-auto'>
         <AnimateOnScroll animation='fade-in-up'>
           <div className='text-center mb-16'>
-            <span className='text-[#DA2428] text-xs font-semibold tracking-widest uppercase mb-4 block'>
+            <span className='text-brand-red-on-dark text-xs font-semibold tracking-widest uppercase mb-4 block'>
               Partners Globales
             </span>
             <h2
@@ -168,9 +168,9 @@ export default function RepresentationBanner() {
 
         <AnimateOnScroll animation='fade-in-up' delay={300}>
           <div className='mt-16 pt-8 border-t border-white/10 text-center'>
-            <p className='text-white/40 text-sm'>
+            <p className='text-white/60 text-sm'>
               Más de{" "}
-              <span className='text-[#DA2428] font-semibold'>25 años</span>{" "}
+              <span className='text-brand-red-on-dark font-semibold'>25 años</span>{" "}
               construyendo relaciones comerciales duraderas
             </p>
           </div>

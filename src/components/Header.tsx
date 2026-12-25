@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import Logo from "./Logo";
+import { primaryButtonClass } from "./buttonStyles";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -82,7 +83,7 @@ export default function Header() {
             ))}
             <a
               href="#contacto"
-              className="text-sm font-medium px-5 py-2.5 rounded-full border border-white/20 text-white hover:bg-[#DA2428] hover:border-[#DA2428] transition-all duration-300"
+              className={`${primaryButtonClass} text-sm font-medium px-5 py-2.5`}
             >
               Contacto
             </a>

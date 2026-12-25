@@ -11,6 +11,7 @@ export default function Hero() {
         src="/assets/hero_section.webp"
         alt=""
         fill
+        sizes="100vw"
         className="object-cover opacity-40"
         priority
       />

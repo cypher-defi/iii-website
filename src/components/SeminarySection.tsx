@@ -35,7 +35,7 @@ export default function SeminarySection() {
 
           {/* Text column */}
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <AnimateOnScroll animation="slide-in-left">
+            <AnimateOnScroll animation="fade-in-up">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#DA2428] mb-4">
                 Eventos Recientes
               </p>
@@ -76,13 +76,13 @@ export default function SeminarySection() {
             </AnimateOnScroll>
 
             <AnimateOnScroll animation="fade-in-up" delay={200}>
-              <div className="grid grid-cols-3 gap-3 md:gap-6 pt-8 border-t border-[#EDEDED]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 pt-8 border-t border-[#EDEDED]">
                 {stats.map((stat, i) => (
-                  <div key={i}>
-                    <div className="text-3xl font-semibold text-[#DA2428] tracking-tight mb-1">
+                  <div key={i} className="flex items-baseline gap-4 min-w-0 sm:block">
+                    <div className="shrink-0 w-16 sm:w-auto text-3xl font-semibold text-[#DA2428] tracking-tight sm:mb-1">
                       {stat.value}
                     </div>
-                    <div className="text-xs text-[#6B6B6B] leading-snug uppercase tracking-wide font-medium">
+                    <div className="min-w-0 text-xs text-[#6B6B6B] leading-snug uppercase tracking-wide font-medium hyphens-auto break-words">
                       {stat.label}
                     </div>
                   </div>

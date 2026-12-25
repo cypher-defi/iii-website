@@ -31,17 +31,17 @@ function IndustryBlock({
 }: IndustryBlockProps) {
   const contentSection = (
     <AnimateOnScroll
-      animation={reversed ? "slide-in-right" : "slide-in-left"}
+      animation="fade-in-up"
       className={`p-12 md:p-24 flex flex-col justify-center ${reversed ? "order-1 lg:order-2" : ""}`}
     >
-      <span className="text-[#DA2428] font-semibold tracking-widest uppercase text-xs mb-4">
+      <span className="text-brand-red-on-dark font-semibold tracking-widest uppercase text-xs mb-4">
         {tag}
       </span>
       <h3 className="text-3xl md:text-5xl font-semibold tracking-tight mb-6">
         {title}
       </h3>
       <p
-        className={`text-[#6B6B6B] text-lg leading-relaxed ${features || stats ? "mb-8" : ""}`}
+        className={`text-white/60 text-lg leading-relaxed ${features || stats ? "mb-8" : ""}`}
       >
         {description}
       </p>
@@ -67,7 +67,7 @@ function IndustryBlock({
               <span className="block text-2xl font-semibold text-white mb-1">
                 {stat.title}
               </span>
-              <span className="text-xs text-[#6B6B6B]">{stat.subtitle}</span>
+              <span className="text-xs text-white/60">{stat.subtitle}</span>
             </div>
           ))}
         </div>
@@ -77,7 +77,7 @@ function IndustryBlock({
 
   const imageSection = (
     <AnimateOnScroll
-      animation={reversed ? "slide-in-left" : "slide-in-right"}
+      animation="fade-in"
       delay={100}
       className={`h-96 lg:h-auto bg-[#1a1a1a] relative overflow-hidden group ${reversed ? "order-2 lg:order-1" : ""}`}
     >
@@ -85,6 +85,7 @@ function IndustryBlock({
         src={imageSrc}
         alt={imageAlt}
         fill
+        sizes="(min-width: 1024px) 50vw, 100vw"
         className="object-cover opacity-60 transition-transform duration-700 group-hover:scale-105"
       />
     </AnimateOnScroll>

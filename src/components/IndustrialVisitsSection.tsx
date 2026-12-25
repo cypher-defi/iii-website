@@ -36,7 +36,7 @@ export default function IndustrialVisitsSection() {
       className="py-24 px-6 md:px-12 bg-[#EDEDED]"
     >
       <div className="max-w-[1400px] mx-auto">
-        <AnimateOnScroll animation="slide-in-left">
+        <AnimateOnScroll animation="fade-in-up">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#DA2428] mb-4">
             Visitas Industriales
           </p>
