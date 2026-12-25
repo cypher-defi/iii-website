@@ -195,6 +195,8 @@ export default function ContactSection() {
                   name="message"
                   rows={5}
                   required
+                  // Stops Firefox restoring a pre-filled message on reload while the subject resets
+                  autoComplete="off"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-lg placeholder:text-[#999] text-sm resize-none"
