@@ -48,7 +48,9 @@ then each of these has at least one test, titled with the ticket A AC it covers:
 - AC-004: content is visible without JavaScript, and when IntersectionObserver never reports.
 - AC-001/002: exactly 17 partner tiles; the footer has the current year and no "Brand System".
 - AC-006: at 390×844, the seminar stats don't overlap and nothing overflows horizontally.
-- AC-007: every fill image has a non-empty `sizes`, and no console or page errors on load.
+- AC-007: the hero, service and industry images carry the exact `sizes` values ticket A set, and
+  there are no console or page errors on load. (Amended after contract review F3: Next.js renders
+  `sizes="100vw"` for any `fill` image without the prop, so "non-empty" could never fail.)
 
 **AC-004: The suite never reaches Web3Forms** (MUST)
 Given any test,
