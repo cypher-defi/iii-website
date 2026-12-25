@@ -1,12 +1,26 @@
 "use client";
 
 import { Phone, Mail, Send, CheckCircle, AlertCircle } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import AnimateOnScroll from "./AnimateOnScroll";
+import { primaryButtonClass } from "./buttonStyles";
+import { DEFAULT_SUBJECT, onContactPrefill } from "./contactPrefill";
 
 export default function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [subject, setSubject] = useState(DEFAULT_SUBJECT);
+  const [message, setMessage] = useState("");
+
+  // A click on "Solicitar catálogo" or a service card replaces the message (last click wins).
+  useEffect(
+    () =>
+      onContactPrefill((prefill) => {
+        setSubject(prefill.subject);
+        setMessage(prefill.message);
+      }),
+    []
+  );
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,6 +41,8 @@ export default function ContactSection() {
       if (data.success) {
         setSubmitStatus("success");
         form.reset();
+        setSubject(DEFAULT_SUBJECT);
+        setMessage("");
       } else {
         setSubmitStatus("error");
       }
@@ -41,7 +57,7 @@ export default function ContactSection() {
     <section id="contacto" className="py-24 px-6 md:px-12 bg-white">
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
         <div className="lg:col-span-5">
-          <AnimateOnScroll animation="slide-in-left">
+          <AnimateOnScroll animation="fade-in-up">
             <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-[#0E0E0E] mb-8">
               Contáctanos
             </h2>
@@ -93,13 +109,13 @@ export default function ContactSection() {
         </div>
 
         <div className="lg:col-span-7">
-          <AnimateOnScroll animation="slide-in-right">
+          <AnimateOnScroll animation="fade-in-up">
             <form
               onSubmit={handleSubmit}
               className="space-y-6 bg-[#FAFAFA] p-8 md:p-12 border border-[#EDEDED] rounded-3xl shadow-sm hover:shadow-xl transition-shadow duration-500"
             >
               <input type="hidden" name="access_key" value="e9f48fae-6085-49a1-aa5f-ab64100a1922" />
-              <input type="hidden" name="subject" value="Nuevo mensaje desde iii.cl" />
+              <input type="hidden" name="subject" value={subject} />
 
               {submitStatus === "success" && (
                 <div className="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700">
@@ -179,6 +195,10 @@ export default function ContactSection() {
                   name="message"
                   rows={5}
                   required
+                  // Stops Firefox restoring a pre-filled message on reload while the subject resets
+                  autoComplete="off"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-lg placeholder:text-[#999] text-sm resize-none"
                   placeholder="¿En qué podemos ayudarle?"
                 />
@@ -187,7 +207,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-white text-[#0E0E0E] border border-gray-200 font-semibold py-4 px-8 rounded-full hover:bg-[#DA2428] hover:text-white hover:border-[#DA2428] transition-all duration-300 flex justify-center items-center gap-2 text-sm shadow-sm hover:shadow-lg group disabled:opacity-50 disabled:cursor-not-allowed"
+                className={`${primaryButtonClass} w-full font-semibold py-4 px-8 flex justify-center items-center gap-2 text-sm group`}
               >
                 {isSubmitting ? (
                   <>

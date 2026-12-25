@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import AnimateOnScroll from "./AnimateOnScroll";
+import { catalogPrefill, requestContactPrefill, servicePrefill } from "./contactPrefill";
 
 interface ServiceCardProps {
   imageSrc: string;
@@ -27,6 +28,7 @@ function ServiceCard({
             src={imageSrc}
             alt={imageAlt}
             fill
+            sizes="(min-width: 1496px) 388px, (min-width: 768px) calc((100vw - 144px) / 3 - 64px), calc(100vw - 112px)"
             className="object-cover md:grayscale md:group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
           />
         </div>
@@ -37,7 +39,8 @@ function ServiceCard({
           {description}
         </p>
         <a
-          href="mailto:enrique.ibarra@iii.cl"
+          href="#contacto"
+          onClick={() => requestContactPrefill(servicePrefill(title))}
           className="inline-flex items-center text-xs font-semibold uppercase tracking-wider border-b border-[#0E0E0E] pb-0.5 hover:border-[#DA2428] hover:text-[#DA2428] transition-colors duration-300"
         >
           Obtener más información
@@ -76,14 +79,15 @@ export default function ServicesSection() {
     <section className="bg-[#EDEDED] py-24 px-6 md:px-12">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-          <AnimateOnScroll animation="slide-in-left">
+          <AnimateOnScroll animation="fade-in-up">
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#0E0E0E]">
               Soluciones Especializadas
             </h2>
           </AnimateOnScroll>
-          <AnimateOnScroll animation="slide-in-right">
+          <AnimateOnScroll animation="fade-in-up">
             <a
               href="#contacto"
+              onClick={() => requestContactPrefill(catalogPrefill)}
               className="group bg-white text-[#0E0E0E] px-6 py-3 rounded-full font-medium hover:bg-[#DA2428] hover:text-white transition-all duration-300 shadow-sm hover:shadow-lg flex items-center gap-2"
             >
               Solicitar catálogo{" "}

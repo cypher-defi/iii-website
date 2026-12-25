@@ -4,9 +4,21 @@
   --font-sans: var(--font-inter);
 }
 
-/* Smooth scroll behavior */
-html {
-  scroll-behavior: smooth;
+/* Brand red lightened for small text on #0E0E0E (5.3:1; #DA2428 is only 3.9:1) */
+@theme {
+  --color-brand-red-on-dark: #F04A4E;
+}
+
+:root {
+  /* Strong ease-out for entrances and press feedback */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Smooth scroll behavior, off for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Custom selection styling */
@@ -47,77 +59,24 @@ html {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
-/* Scroll-triggered animations */
-@keyframes fadeInUp {
-  from {
+/* Scroll-triggered reveals (AnimateOnScroll).
+   Only JS sets data-reveal="hidden", and only on blocks still below the fold,
+   so content stays visible without JS, with reduced motion, or if the
+   IntersectionObserver never fires. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="hidden"] {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(12px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  [data-reveal="hidden"][data-animation="fade-in"] {
+    transform: none;
   }
-}
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
+  [data-reveal="shown"] {
+    transition:
+      opacity 400ms var(--ease-out-strong),
+      transform 400ms var(--ease-out-strong);
+    transition-delay: var(--reveal-delay, 0ms);
   }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
-}
-
-.animate-slide-in-left {
-  animation: slideInLeft 0.6s ease-out forwards;
-}
-
-.animate-slide-in-right {
-  animation: slideInRight 0.6s ease-out forwards;
-}
-
-/* Stagger animation delays */
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
-
-/* Initial state for animated elements */
-.animate-on-scroll {
-  opacity: 0;
-}
-
-.animate-on-scroll.is-visible {
-  opacity: 1;
 }

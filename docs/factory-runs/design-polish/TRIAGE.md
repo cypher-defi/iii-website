@@ -1,0 +1,89 @@
+# Triage: design-polish   (2026-12-25)
+
+Source: design audit of the homepage (skills: simple-stick, frontend-design,
+mengto-audit-ai-design-slop, emil-emil-design-eng), screenshots at 1440px and 390px.
+
+Kind: brownfield · Files (est.): ~13 overall · AC: ~17 overall · Risk flags: none
+(no money, auth, security, migration or public API) · Open decisions: none (settled with the
+operator on 2026-12-25, see below)
+
+Path: row 2 (split) → three tickets, each on row 5, the **light path**. Because: more than ~10 AC
+as one change; each ticket is brownfield, frontend only, settled design, ~5–7 AC.
+
+| Ticket | Folder | Scope | Files (est.) | AC |
+|---|---|---|---|---|
+| A: Quality fixes | `A-quality/` | contrast on dark sections, footer leftovers and year, cookie banner persistence, lighter motion with reduced-motion and no-JS safety, one solid primary button, catalog and service requests pre-fill the contact form, mobile stats overlap, image `sizes` | ~10 | 8 |
+| B: Visual consistency | `B-consistency/` | fewer eyebrows and red bars, two radii, no hover motion on non-clickable elements, partner grid layout, heading order, nav links | ~8 | 5 |
+| C: Copy | `C-copy/` | hero rewrite, About, services descriptions, industry tags, *usted* register, "25 años" once | ~6 | 5 |
+
+| A-tests: E2E smoke suite | `A-tests/` | `@playwright/test` dev dependency, config against `next build` + `next start`, Chromium + mobile Chrome, 8 smoke tests on ticket A's business-critical behaviour (scaled down from a full suite by the operator) | ~9 | 6 |
+
+A-tests was added on 2026-12-25 after the round-1 contract review of A. It found a
+contract-defect: the global rule "every new behaviour gets a test" vs. a repo with no test
+framework. The operator chose option 1 (add a real suite). Path: row 5 (light path), because it is
+brownfield, ~5 files, 6 AC, and one new dev dependency (not a risk flag). It follows the
+`e2e-pipeline` skill, scaled to this site: Phase 0 codebase audit (`E2E_TEST_CATEGORIES.md`,
+checked by `audit-agent`), Phase 1 infra, Phase 2 generation, Phase 2b test audit, and a 100%
+pass gate on all three browsers (max 5 fix loops, then escalate).
+
+Order: A → A-tests → B → C. B and C extend the same suite. Each ticket gets its own BRIEF.md and operator approval before building.
+
+Agents: frontend-builder (one per ticket); main session runs lint, `tsc --noEmit`, build and
+Playwright visual QA, then the diff review; contract-reviewer (max two rounds).
+Model/effort used: frontend-builder: session model/medium · diff review: session model/high ·
+contract-reviewer: high
+
+## Decisions settled (operator, 2026-12-25)
+1. Cookie banner: keep it and remember the choice.
+2. "Solicitar catálogo": scrolls to the existing contact form, pre-filled, with the subject
+   "Solicitud de catálogo desde iii.cl" (not a mailto, not a new form). No catalog exists yet.
+   The service cards' "Obtener más información" works the same way.
+3. Founder quote: stays unsigned ("Dirección General").
+4. Hero copy: simple-stick rewrite approved (ticket C).
+5. Contact form: the phone field stays required.
+
+## Constraints
+- Never remove a partner company or its logo. All 17 stay in RepresentationBanner.
+- No new fonts (the Inter swap was offered as optional and is not in scope).
+- Verification is lint + `tsc --noEmit` + build + the Playwright smoke suite (`npm run test:e2e`,
+  added in A-tests).
+
+## After the build (tickets A and A-tests, 2026-12-25)
+**Files actually changed**
+- A: 13 changed and 2 new under `src/` (`buttonStyles.ts`, `contactPrefill.ts`).
+- A-tests: `playwright.config.ts`, `e2e/` (fixtures plus 5 specs), `package.json`,
+  `package-lock.json` and `.gitignore`, plus 1 `src/` fix (`ContactSection.tsx`, autoComplete).
+
+**Cost:** `npm run metrics` belongs to the feature-factory harness and doesn't exist in this repo
+(no factory run), so it is not measured.
+
+**Issues caught in review**
+- *Main-session Playwright QA (A):* all 8 ACs passed. One false alarm (blocks mid-fade) was ruled
+  out.
+- *Contract review A, round 1:* 0 defects. 1 contract-defect, "every new behaviour gets a test"
+  with no test framework, which led to A-tests.
+- *Phase 0 audit check (A-tests):* scored 84%, rejected. It found 2 critical errors that would have
+  made bad tests:
+  - typed text "survives" a reload (false);
+  - a "sizes" console warning that never fires in production (a ghost test).
+- *Test writer:* found a real app bug. Firefox form restoration mislabelled catalog requests;
+  fixed in `428bd65`.
+- *Contract review A-tests, round 1:* 2 defects and 1 contract-defect, all three tests that could
+  never fail:
+  - the stats check measured grid cells;
+  - ids were used instead of region names;
+  - "non-empty sizes" (Next defaults to `100vw`).
+
+  All fixed in `1e75e4b`, and the F1 fix was proven red on the old layout with a CSS mutation
+  check.
+- *Contract review A-tests, round 2:* 0 defects. 1 scope note (the hero `sizes` check can't detect a
+  removed prop).
+
+**Was the path right?**
+- *Ticket A:* yes. The light path fit, and both reviews were worth running.
+- *A-tests:* not as first scoped. The full `e2e-pipeline` treatment (3 browsers, ~25 tests, a
+  95%-scored audit) was disproportionate for a static marketing site. The operator scaled it to an
+  8-test smoke suite mid-build, which was the right size; the e2e-pipeline skill is written for a
+  much larger app and needs explicit scaling. The reviews still paid off: they caught 3 tests that
+  could never fail and 1 real Firefox bug.
+- *Next time:* propose the smoke-suite scope upfront for small sites.

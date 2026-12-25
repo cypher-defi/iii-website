@@ -9,7 +9,7 @@ export default function AboutSection() {
       <div className="max-w-[1400px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
           <div className="lg:col-span-4">
-            <AnimateOnScroll animation="slide-in-left">
+            <AnimateOnScroll animation="fade-in-up">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#6B6B6B] mb-4">
                 Sobre Nosotros
               </p>
