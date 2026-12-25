@@ -45,9 +45,45 @@ contract-reviewer: high
 ## Constraints
 - Never remove a partner company or its logo. All 17 stay in RepresentationBanner.
 - No new fonts (the Inter swap was offered as optional and is not in scope).
-- No test framework in this repo: verification is lint + `tsc --noEmit` + build + Playwright
-  visual QA.
+- Verification is lint + `tsc --noEmit` + build + the Playwright smoke suite (`npm run test:e2e`,
+  added in A-tests).
 
-## After the build
-Files actually changed: · Cost (`npm run metrics -- iii-website`): ·
-Issues caught in review: · Was the path right?
+## After the build (tickets A and A-tests, 2026-12-25)
+**Files actually changed**
+- A: 13 changed and 2 new under `src/` (`buttonStyles.ts`, `contactPrefill.ts`).
+- A-tests: `playwright.config.ts`, `e2e/` (fixtures plus 5 specs), `package.json`,
+  `package-lock.json` and `.gitignore`, plus 1 `src/` fix (`ContactSection.tsx`, autoComplete).
+
+**Cost:** `npm run metrics` belongs to the feature-factory harness and doesn't exist in this repo
+(no factory run), so it is not measured.
+
+**Issues caught in review**
+- *Main-session Playwright QA (A):* all 8 ACs passed. One false alarm (blocks mid-fade) was ruled
+  out.
+- *Contract review A, round 1:* 0 defects. 1 contract-defect, "every new behaviour gets a test"
+  with no test framework, which led to A-tests.
+- *Phase 0 audit check (A-tests):* scored 84%, rejected. It found 2 critical errors that would have
+  made bad tests:
+  - typed text "survives" a reload (false);
+  - a "sizes" console warning that never fires in production (a ghost test).
+- *Test writer:* found a real app bug. Firefox form restoration mislabelled catalog requests;
+  fixed in `428bd65`.
+- *Contract review A-tests, round 1:* 2 defects and 1 contract-defect, all three tests that could
+  never fail:
+  - the stats check measured grid cells;
+  - ids were used instead of region names;
+  - "non-empty sizes" (Next defaults to `100vw`).
+
+  All fixed in `1e75e4b`, and the F1 fix was proven red on the old layout with a CSS mutation
+  check.
+- *Contract review A-tests, round 2:* 0 defects. 1 scope note (the hero `sizes` check can't detect a
+  removed prop).
+
+**Was the path right?**
+- *Ticket A:* yes. The light path fit, and both reviews were worth running.
+- *A-tests:* not as first scoped. The full `e2e-pipeline` treatment (3 browsers, ~25 tests, a
+  95%-scored audit) was disproportionate for a static marketing site. The operator scaled it to an
+  8-test smoke suite mid-build, which was the right size; the e2e-pipeline skill is written for a
+  much larger app and needs explicit scaling. The reviews still paid off: they caught 3 tests that
+  could never fail and 1 real Firefox bug.
+- *Next time:* propose the smoke-suite scope upfront for small sites.
