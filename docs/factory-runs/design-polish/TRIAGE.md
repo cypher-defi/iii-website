@@ -87,3 +87,22 @@ contract-reviewer: high
   much larger app and needs explicit scaling. The reviews still paid off: they caught 3 tests that
   could never fail and 1 real Firefox bug.
 - *Next time:* propose the smoke-suite scope upfront for small sites.
+
+## After the build (ticket B, 2026-12-26)
+**Files actually changed:** 9 components under `src/components/`, plus `e2e/` (1 new spec with 2
+tests; 1 constant updated).
+
+**Issues caught in review**
+- *Builder:* found 2 forced follow-ons itself, and the operator saw both in its report:
+  - the service image `sizes` (cards removed);
+  - the nav overflow at 768px once "Seminario" was added.
+
+  Its first heading test missed a footer `h4`; its own mutation check caught that.
+- *Main-session screenshot comparison:* 2 polish fixes, approved by the operator:
+  - seminar gap `mb-16` → `mb-10`;
+  - a forced "PRESENTACIO-NES" hyphenation left over from ticket A's `hyphens-auto`.
+- *Contract review, round 1:* 0 defects. 1 scope note: the footer nav list duplicates the header
+  `navLinks`. It predates B and is noted in the PR.
+
+**Was the path right?** Yes. The light path at smoke-suite scale was proportionate: one builder,
+one review round, and before/after screenshots for the operator.

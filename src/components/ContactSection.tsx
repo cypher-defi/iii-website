@@ -70,8 +70,8 @@ export default function ContactSection() {
 
           <div className="space-y-8">
             <AnimateOnScroll animation="fade-in-up" delay={100}>
-              <div className="flex items-start gap-4 group">
-                <div className="p-3 bg-[#EDEDED] text-[#0E0E0E] rounded-xl transition-all duration-300 group-hover:bg-[#DA2428] group-hover:text-white">
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-[#EDEDED] text-[#0E0E0E] rounded-xl">
                   <Phone className="w-5 h-5" strokeWidth={1.5} />
                 </div>
                 <div>
@@ -88,8 +88,8 @@ export default function ContactSection() {
               </div>
             </AnimateOnScroll>
             <AnimateOnScroll animation="fade-in-up" delay={200}>
-              <div className="flex items-start gap-4 group">
-                <div className="p-3 bg-[#EDEDED] text-[#0E0E0E] rounded-xl transition-all duration-300 group-hover:bg-[#DA2428] group-hover:text-white">
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-[#EDEDED] text-[#0E0E0E] rounded-xl">
                   <Mail className="w-5 h-5" strokeWidth={1.5} />
                 </div>
                 <div>
@@ -112,20 +112,20 @@ export default function ContactSection() {
           <AnimateOnScroll animation="fade-in-up">
             <form
               onSubmit={handleSubmit}
-              className="space-y-6 bg-[#FAFAFA] p-8 md:p-12 border border-[#EDEDED] rounded-3xl shadow-sm hover:shadow-xl transition-shadow duration-500"
+              className="space-y-6 bg-[#FAFAFA] p-8 md:p-12 border border-[#EDEDED] rounded-xl shadow-sm"
             >
               <input type="hidden" name="access_key" value="e9f48fae-6085-49a1-aa5f-ab64100a1922" />
               <input type="hidden" name="subject" value={subject} />
 
               {submitStatus === "success" && (
-                <div className="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700">
+                <div className="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-xl text-green-700">
                   <CheckCircle className="w-5 h-5 shrink-0" />
                   <p className="text-sm">¡Mensaje enviado correctamente! Nos pondremos en contacto pronto.</p>
                 </div>
               )}
 
               {submitStatus === "error" && (
-                <div className="flex items-center gap-3 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+                <div className="flex items-center gap-3 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700">
                   <AlertCircle className="w-5 h-5 shrink-0" />
                   <p className="text-sm">Hubo un error al enviar el mensaje. Por favor intente nuevamente.</p>
                 </div>
@@ -144,7 +144,7 @@ export default function ContactSection() {
                     id="name"
                     name="name"
                     required
-                    className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-lg placeholder:text-[#999] text-sm"
+                    className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-xl placeholder:text-[#999] text-sm"
                     placeholder="Su nombre completo"
                   />
                 </div>
@@ -160,7 +160,7 @@ export default function ContactSection() {
                     id="email"
                     name="email"
                     required
-                    className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-lg placeholder:text-[#999] text-sm"
+                    className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-xl placeholder:text-[#999] text-sm"
                     placeholder="nombre@empresa.com"
                   />
                 </div>
@@ -178,7 +178,7 @@ export default function ContactSection() {
                   id="phone"
                   name="phone"
                   required
-                  className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-lg placeholder:text-[#999] text-sm"
+                  className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-xl placeholder:text-[#999] text-sm"
                   placeholder="+56 9 ..."
                 />
               </div>
@@ -199,7 +199,7 @@ export default function ContactSection() {
                   autoComplete="off"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-lg placeholder:text-[#999] text-sm resize-none"
+                  className="w-full bg-white border border-[#CCCCCC] p-4 text-[#0E0E0E] focus:outline-none focus:border-[#DA2428] focus:ring-1 focus:ring-[#DA2428] transition-all duration-300 rounded-xl placeholder:text-[#999] text-sm resize-none"
                   placeholder="¿En qué podemos ayudarle?"
                 />
               </div>

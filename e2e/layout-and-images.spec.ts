@@ -36,8 +36,8 @@ test.describe("390px viewport", () => {
 
 // Next.js renders sizes="100vw" for any fill image without the prop, so only exact values prove
 // ticket A set them.
-const SERVICE_SIZES =
-  "(min-width: 1496px) 388px, (min-width: 768px) calc((100vw - 144px) / 3 - 64px), calc(100vw - 112px)";
+// Ticket B removed the service card padding and widened the gap, so the image fills its column.
+const SERVICE_SIZES = "(min-width: 1496px) 446px, (min-width: 768px) calc((100vw - 160px) / 3), calc(100vw - 48px)";
 const INDUSTRY_SIZES = "(min-width: 1024px) 50vw, 100vw";
 
 test("AC-007 hero, service and industry images carry their exact sizes, and the page loads with no console or page errors", async ({

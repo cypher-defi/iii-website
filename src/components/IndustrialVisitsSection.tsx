@@ -37,16 +37,12 @@ export default function IndustrialVisitsSection() {
     >
       <div className="max-w-[1400px] mx-auto">
         <AnimateOnScroll animation="fade-in-up">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#DA2428] mb-4">
-            Visitas Industriales
-          </p>
           <h2
             id="visitas-heading"
-            className="text-3xl md:text-4xl font-semibold tracking-tight leading-none mb-6 text-[#0E0E0E]"
+            className="text-3xl md:text-4xl font-semibold tracking-tight leading-none mb-20 text-[#0E0E0E]"
           >
             Cerca de Nuestros Partners
           </h2>
-          <div className="w-16 h-1 bg-[#DA2428] mb-12" />
         </AnimateOnScroll>
 
         <AnimateOnScroll animation="fade-in-up" delay={100}>
