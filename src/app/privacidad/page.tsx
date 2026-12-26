@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/privacidad" } };
 
 export default function PrivacidadPage() {
   return (
