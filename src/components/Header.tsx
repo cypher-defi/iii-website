@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import Logo from "./Logo";
-import { primaryButtonClass } from "./buttonStyles";
+import { inverseButtonClass, primaryButtonClass } from "./buttonStyles";
+import { contactLink, navLinks } from "@/lib/navigation";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -47,14 +48,6 @@ export default function Header() {
     };
   }, [isMobileMenuOpen]);
 
-  const navLinks = [
-    { href: "#inicio", label: "Inicio" },
-    { href: "#nosotros", label: "Nosotros" },
-    { href: "#industrias", label: "Industrias" },
-    { href: "#partners", label: "Partners" },
-    { href: "#seminario", label: "Seminario" },
-  ];
-
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
@@ -82,11 +75,12 @@ export default function Header() {
                 <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#DA2428] transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
+            {/* White over the red hero, red once the header turns dark */}
             <a
-              href="#contacto"
-              className={`${primaryButtonClass} text-sm font-medium px-5 py-2.5`}
+              href={contactLink.href}
+              className={`${isScrolled ? primaryButtonClass : inverseButtonClass} text-sm font-medium px-5 py-2.5`}
             >
-              Contacto
+              {contactLink.label}
             </a>
           </div>
 
@@ -144,7 +138,7 @@ export default function Header() {
 
             {/* Contact Link - Special styling */}
             <a
-              href="#contacto"
+              href={contactLink.href}
               onClick={() => setIsMobileMenuOpen(false)}
               className={`group flex items-center justify-between py-4 transition-[transform,opacity] duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${
                 isMobileMenuOpen
@@ -154,7 +148,7 @@ export default function Header() {
               style={{ transitionDelay: `${navLinks.length * 80 + 100}ms` }}
             >
               <span className="text-4xl font-semibold text-[#DA2428] group-hover:text-white transition-colors duration-300">
-                Contacto
+                {contactLink.label}
               </span>
               <ArrowUpRight
                 className="w-6 h-6 text-[#DA2428]/50 group-hover:text-white transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"

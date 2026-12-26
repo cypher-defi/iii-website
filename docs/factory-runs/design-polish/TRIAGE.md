@@ -124,3 +124,24 @@ photo, cropped and renamed.
 
 **Was the path right?** Yes. Putting the copy table in the brief (current vs proposed, approved
 word for word) let the operator correct the positioning before a single file changed.
+
+## Follow-ups (2026-12-26)
+Path: inline, with one plan approval and one review round. This is the first change under the new
+project `CLAUDE.md` override.
+
+**Changes**
+- ESLint ignores Playwright output.
+- Shared nav list in `src/lib/navigation.ts`.
+- The header "Contacto" is white over the hero and red once scrolled, with 1 test shown red and
+  then green.
+- `npm audit fix`.
+- Next.js 16.1.4 → 16.5.3, together with `eslint-config-next`, after the audit surfaced critical
+  advisories in Next (including RCE in the image optimizer). `npm audit` now reports 0
+  vulnerabilities.
+- Project `CLAUDE.md` with facts, rules and a lighter flow for this site.
+
+**Verification:** build is clean with no warnings; lint and tsc pass; the e2e suite gives 23 passed
+and 1 skipped (the header test is desktop-only). Screenshots of the hero, the scrolled header and
+the footer were checked after the upgrade.
+
+**Noted, not fixed:** in the header logo, "Industriales" is dark on the red hero and low contrast.

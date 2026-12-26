@@ -3,7 +3,7 @@
 const solidButtonBase =
   "rounded-full transition-[scale,background-color] duration-160 ease-(--ease-out-strong) active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100";
 
-// Primary action on light surfaces (header "Contacto" and the contact form submit).
+// Primary action on light and dark surfaces (contact form submit, header "Contacto" once scrolled).
 export const primaryButtonClass = `${solidButtonBase} bg-[#DA2428] text-white hover:bg-[#B91D21] focus-visible:outline-[#DA2428]`;
 
 // Primary action on the red hero, where the red button would disappear.
