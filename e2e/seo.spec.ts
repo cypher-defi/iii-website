@@ -13,6 +13,17 @@ test("SEO: sitemap URLs are clean absolute URLs on www.iii.cl", async ({ request
   ]);
 });
 
+test("SEO: each public page declares its own www canonical URL", async ({ page }) => {
+  for (const [path, canonical] of [
+    ["/", "https://www.iii.cl"],
+    ["/privacidad", "https://www.iii.cl/privacidad"],
+    ["/terminos", "https://www.iii.cl/terminos"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute("href", canonical);
+  }
+});
+
 test("SEO: robots.txt points to the sitemap on one line", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
 
