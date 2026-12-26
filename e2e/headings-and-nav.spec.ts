@@ -45,3 +45,18 @@ test("B AC-005 the header nav has a \"Seminario\" link after \"Partners\" that b
   await expect(page).toHaveURL(/#seminario$/);
   await expect(page.getByRole("region", { name: "Seminario Internacional" })).toBeInViewport();
 });
+
+test("Follow-up: the header \"Contacto\" button is white over the hero and red once the header turns dark", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "The Contacto button is part of the desktop nav");
+  await page.goto("/");
+  await waitForHydration(page);
+  const contacto = page.getByRole("banner").getByRole("link", { name: "Contacto", exact: true });
+  const background = () => contacto.evaluate((el) => getComputedStyle(el).backgroundColor);
+
+  await expect.poll(background).toBe("rgb(255, 255, 255)");
+  await page.mouse.wheel(0, 600);
+  await expect.poll(background).toBe("rgb(218, 36, 40)");
+});
