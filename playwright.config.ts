@@ -22,6 +22,9 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: false,
     timeout: 180_000,
+    // Mirrors production, where this value was saved with a trailing newline;
+    // e2e/seo.spec.ts proves SITE_URL survives it.
+    env: { NEXT_PUBLIC_BASE_URL: "https://www.iii.cl\n" },
   },
   projects: [
     {

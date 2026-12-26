@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Redis } from '@upstash/redis'
 import { Resend } from 'resend'
+import { SITE_URL } from '@/lib/site'
 
 const redis = Redis.fromEnv()
 const resend = new Resend(process.env.RESEND_API_KEY)
@@ -18,7 +19,7 @@ export async function GET(request: NextRequest) {
   const email = decodeURIComponent(searchParams.get('email') || '')
   const status = searchParams.get('status') as 'confirm' | 'decline' | null
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.iii.cl'
+  const baseUrl = SITE_URL
 
   if (!name || !email || !status || !['confirm', 'decline'].includes(status)) {
     return NextResponse.redirect(new URL('/rsvp?error=invalid', baseUrl))

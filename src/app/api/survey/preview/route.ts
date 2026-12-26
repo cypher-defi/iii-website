@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.iii.cl'
+import { SITE_URL as BASE_URL } from '@/lib/site'
 
 export async function GET() {
   const name = 'Juan Pérez'
