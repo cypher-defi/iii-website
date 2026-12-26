@@ -36,9 +36,6 @@ export default function SeminarySection() {
           {/* Text column */}
           <div className="lg:col-span-5 flex flex-col justify-center">
             <AnimateOnScroll animation="fade-in-up">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#DA2428] mb-4">
-                Eventos Recientes
-              </p>
               <h2
                 id="seminario-heading"
                 className="text-3xl md:text-4xl font-semibold tracking-tight leading-none mb-2 text-[#0E0E0E]"
@@ -48,7 +45,7 @@ export default function SeminarySection() {
               <p className="text-xl md:text-2xl font-medium text-[#6B6B6B] tracking-tight mb-6">
                 Industria del Cemento y la Cal
               </p>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-8">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-10">
                 <span className="text-xs font-semibold uppercase tracking-widest text-[#6B6B6B]">
                   14 y 15 de Abril 2026
                 </span>
@@ -57,7 +54,6 @@ export default function SeminarySection() {
                   Hotel Hilton BlueTree · Santiago de Chile
                 </span>
               </div>
-              <div className="w-16 h-1 bg-[#DA2428] mb-8" />
             </AnimateOnScroll>
 
             <AnimateOnScroll animation="fade-in-up" delay={100}>
@@ -82,7 +78,7 @@ export default function SeminarySection() {
                     <div className="shrink-0 w-16 sm:w-auto text-3xl font-semibold text-[#DA2428] tracking-tight sm:mb-1">
                       {stat.value}
                     </div>
-                    <div className="min-w-0 text-xs text-[#6B6B6B] leading-snug uppercase tracking-wide font-medium hyphens-auto break-words">
+                    <div className="min-w-0 text-xs text-[#6B6B6B] leading-snug uppercase tracking-wide font-medium break-words">
                       {stat.label}
                     </div>
                   </div>
@@ -134,12 +130,12 @@ export default function SeminarySection() {
         <AnimateOnScroll animation="fade-in-up" delay={300}>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-3 h-36 md:h-44">
             {photos.slice(3).map((photo, i) => (
-              <div key={i} className="relative overflow-hidden group">
+              <div key={i} className="relative overflow-hidden">
                 <Image
                   src={photo}
                   alt={`Seminario Internacional - imagen ${i + 4}`}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover"
                   sizes="(max-width: 768px) 33vw, 16vw"
                 />
               </div>

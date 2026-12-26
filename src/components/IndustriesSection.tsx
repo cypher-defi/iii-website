@@ -62,7 +62,7 @@ function IndustryBlock({
           {stats.map((stat, index) => (
             <div
               key={index}
-              className="bg-[#1A1A1A] p-4 border border-[#333] rounded-xl hover:border-[#DA2428] transition-colors duration-300"
+              className="bg-[#1A1A1A] p-4 border border-[#333] rounded-xl"
             >
               <span className="block text-2xl font-semibold text-white mb-1">
                 {stat.title}
@@ -79,14 +79,14 @@ function IndustryBlock({
     <AnimateOnScroll
       animation="fade-in"
       delay={100}
-      className={`h-96 lg:h-auto bg-[#1a1a1a] relative overflow-hidden group ${reversed ? "order-2 lg:order-1" : ""}`}
+      className={`h-96 lg:h-auto bg-[#1a1a1a] relative overflow-hidden ${reversed ? "order-2 lg:order-1" : ""}`}
     >
       <Image
         src={imageSrc}
         alt={imageAlt}
         fill
         sizes="(min-width: 1024px) 50vw, 100vw"
-        className="object-cover opacity-60 transition-transform duration-700 group-hover:scale-105"
+        className="object-cover opacity-60"
       />
     </AnimateOnScroll>
   );
@@ -168,7 +168,14 @@ const industries = [
 
 export default function IndustriesSection() {
   return (
-    <section id="industrias" className="bg-[#0E0E0E] text-white">
+    <section
+      id="industrias"
+      aria-labelledby="industrias-heading"
+      className="bg-[#0E0E0E] text-white"
+    >
+      <h2 id="industrias-heading" className="sr-only">
+        Industrias
+      </h2>
       {industries.map((industry, index) => (
         <IndustryBlock key={index} {...industry} />
       ))}

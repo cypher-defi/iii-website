@@ -19,7 +19,7 @@ export default function Footer() {
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="fade-in-up" delay={100}>
-            <h4 className="text-lg font-semibold mb-6">Navegación</h4>
+            <h3 className="text-lg font-semibold mb-6">Navegación</h3>
             <ul className="space-y-3 text-white/60 text-sm">
               <li>
                 <a href="#inicio" className="hover:text-white transition-colors">
@@ -52,6 +52,14 @@ export default function Footer() {
               </li>
               <li>
                 <a
+                  href="#seminario"
+                  className="hover:text-white transition-colors"
+                >
+                  Seminario
+                </a>
+              </li>
+              <li>
+                <a
                   href="#contacto"
                   className="hover:text-white transition-colors"
                 >
@@ -62,7 +70,7 @@ export default function Footer() {
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="fade-in-up" delay={200}>
-            <h4 className="text-lg font-semibold mb-6">Industrias</h4>
+            <h3 className="text-lg font-semibold mb-6">Industrias</h3>
             <ul className="space-y-3 text-white/60 text-sm">
               <li>
                 <a href="#industria-acero" className="hover:text-white transition-colors">
@@ -88,7 +96,7 @@ export default function Footer() {
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="fade-in-up" delay={300}>
-            <h4 className="text-lg font-semibold mb-6">Legal</h4>
+            <h3 className="text-lg font-semibold mb-6">Legal</h3>
             <ul className="space-y-3 text-white/60 text-sm">
               <li>
                 <a href="/terminos" className="hover:text-white transition-colors">

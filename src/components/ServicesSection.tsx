@@ -22,30 +22,26 @@ function ServiceCard({
 }: ServiceCardProps) {
   return (
     <AnimateOnScroll animation="fade-in-up" delay={delay}>
-      <div className="bg-white p-8 group hover:shadow-2xl transition-all duration-500 border border-transparent hover:border-[#DA2428]/10 rounded-2xl hover:-translate-y-2">
-        <div className="h-48 bg-neutral-100 mb-6 overflow-hidden relative rounded-lg">
-          <Image
-            src={imageSrc}
-            alt={imageAlt}
-            fill
-            sizes="(min-width: 1496px) 388px, (min-width: 768px) calc((100vw - 144px) / 3 - 64px), calc(100vw - 112px)"
-            className="object-cover md:grayscale md:group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-          />
-        </div>
-        <h3 className="text-xl font-semibold mb-3 group-hover:text-[#DA2428] transition-colors duration-300">
-          {title}
-        </h3>
-        <p className="text-[#6B6B6B] mb-6 leading-relaxed text-sm">
-          {description}
-        </p>
-        <a
-          href="#contacto"
-          onClick={() => requestContactPrefill(servicePrefill(title))}
-          className="inline-flex items-center text-xs font-semibold uppercase tracking-wider border-b border-[#0E0E0E] pb-0.5 hover:border-[#DA2428] hover:text-[#DA2428] transition-colors duration-300"
-        >
-          Obtener más información
-        </a>
+      <div className="h-48 bg-neutral-100 mb-6 overflow-hidden relative">
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          sizes="(min-width: 1496px) 446px, (min-width: 768px) calc((100vw - 160px) / 3), calc(100vw - 48px)"
+          className="object-cover md:grayscale"
+        />
       </div>
+      <h3 className="text-xl font-semibold mb-3">{title}</h3>
+      <p className="text-[#6B6B6B] mb-6 leading-relaxed text-sm">
+        {description}
+      </p>
+      <a
+        href="#contacto"
+        onClick={() => requestContactPrefill(servicePrefill(title))}
+        className="inline-flex items-center text-xs font-semibold uppercase tracking-wider border-b border-[#0E0E0E] pb-0.5 hover:border-[#DA2428] hover:text-[#DA2428] transition-colors duration-300"
+      >
+        Obtener más información
+      </a>
     </AnimateOnScroll>
   );
 }
@@ -96,7 +92,7 @@ export default function ServicesSection() {
           </AnimateOnScroll>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
           {services.map((service, index) => (
             <ServiceCard key={index} {...service} delay={index * 100} />
           ))}

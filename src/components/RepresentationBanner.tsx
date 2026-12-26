@@ -97,7 +97,7 @@ function PartnerTile({ name, website, logo, invertOnly }: Partner) {
       href={website}
       target='_blank'
       rel='noopener noreferrer'
-      className='group flex h-32 flex-col items-center justify-center gap-2 rounded-xl border border-white/5 p-4 text-center transition-all duration-300 hover:border-white/20 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DA2428] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E0E]'
+      className='group flex h-32 w-[calc((100%_-_0.75rem)/2)] sm:w-[calc((100%_-_1.5rem)/3)] md:w-[calc((100%_-_3rem)/4)] lg:w-[calc((100%_-_4rem)/5)] flex-col items-center justify-center gap-2 rounded-xl border border-white/5 p-4 text-center transition-all duration-300 hover:border-white/20 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DA2428] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E0E0E]'
     >
       {logo ? (
         <>
@@ -141,9 +141,6 @@ export default function RepresentationBanner() {
       <div className='max-w-[1400px] mx-auto'>
         <AnimateOnScroll animation='fade-in-up'>
           <div className='text-center mb-16'>
-            <span className='text-brand-red-on-dark text-xs font-semibold tracking-widest uppercase mb-4 block'>
-              Partners Globales
-            </span>
             <h2
               id='partners-heading'
               className='text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4'
@@ -159,7 +156,8 @@ export default function RepresentationBanner() {
         </AnimateOnScroll>
 
         <AnimateOnScroll animation='fade-in-up' delay={200}>
-          <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4'>
+          {/* Flex-wrap with grid-equal tile widths so the short last row sits centred */}
+          <div className='flex flex-wrap justify-center gap-3 md:gap-4'>
             {partners.map((p) => (
               <PartnerTile key={p.name} {...p} />
             ))}

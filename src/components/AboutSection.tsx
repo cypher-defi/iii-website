@@ -10,13 +10,9 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
           <div className="lg:col-span-4">
             <AnimateOnScroll animation="fade-in-up">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#6B6B6B] mb-4">
-                Sobre Nosotros
-              </p>
               <h2 className="text-3xl md:text-4xl font-semibold tracking-tight leading-none mb-8 text-[#0E0E0E]">
                 Liderazgo basado en la excelencia.
               </h2>
-              <div className="w-16 h-1 bg-[#DA2428]"></div>
             </AnimateOnScroll>
           </div>
           <div className="lg:col-span-8 space-y-12">
@@ -39,7 +35,7 @@ export default function AboutSection() {
 
             {/* Founder Block */}
             <AnimateOnScroll animation="fade-in-up" delay={200}>
-              <div className="bg-[#EDEDED] p-8 md:p-12 border-l-4 border-[#DA2428] rounded-tr-3xl rounded-br-3xl transition-transform duration-300 hover:translate-x-2">
+              <div className="bg-[#EDEDED] p-8 md:p-12 rounded-xl">
                 <p className="text-lg text-[#0E0E0E] font-medium mb-6">
                   &ldquo;Nuestra empresa es dirigida por su fundador, un
                   profesional con más de 40 años de trayectoria en procesos
@@ -57,8 +53,8 @@ export default function AboutSection() {
             {/* Key Attributes Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-[#EDEDED]">
               <AnimateOnScroll animation="fade-in-up" delay={300}>
-                <div className="group">
-                  <div className="mb-4 text-[#DA2428] transition-transform duration-300 group-hover:scale-110">
+                <div>
+                  <div className="mb-4 text-[#DA2428]">
                     <Layers className="w-7 h-7" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">
@@ -71,8 +67,8 @@ export default function AboutSection() {
                 </div>
               </AnimateOnScroll>
               <AnimateOnScroll animation="fade-in-up" delay={400}>
-                <div className="group">
-                  <div className="mb-4 text-[#DA2428] transition-transform duration-300 group-hover:scale-110">
+                <div>
+                  <div className="mb-4 text-[#DA2428]">
                     <Globe className="w-7 h-7" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">Puente Global</h3>

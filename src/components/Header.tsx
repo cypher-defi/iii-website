@@ -52,6 +52,7 @@ export default function Header() {
     { href: "#nosotros", label: "Nosotros" },
     { href: "#industrias", label: "Industrias" },
     { href: "#partners", label: "Partners" },
+    { href: "#seminario", label: "Seminario" },
   ];
 
   return (
@@ -70,7 +71,7 @@ export default function Header() {
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden md:flex items-center gap-6 lg:gap-10">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -114,20 +115,6 @@ export default function Header() {
       >
         {/* Background with gradient */}
         <div className="absolute inset-0 bg-[#0E0E0E]" />
-
-        {/* Decorative elements */}
-        <div
-          className={`absolute top-0 right-0 w-96 h-96 bg-[#DA2428]/10 rounded-full blur-3xl transition-all duration-700 ${
-            isMobileMenuOpen ? "opacity-100 scale-100" : "opacity-0 scale-50"
-          }`}
-          style={{ transform: "translate(30%, -30%)" }}
-        />
-        <div
-          className={`absolute bottom-0 left-0 w-64 h-64 bg-[#DA2428]/5 rounded-full blur-3xl transition-all duration-700 delay-200 ${
-            isMobileMenuOpen ? "opacity-100 scale-100" : "opacity-0 scale-50"
-          }`}
-          style={{ transform: "translate(-30%, 30%)" }}
-        />
 
         {/* Content */}
         <div className="relative h-full flex flex-col justify-center px-8 overflow-hidden">
