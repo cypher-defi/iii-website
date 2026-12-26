@@ -9,7 +9,7 @@ export default function Hero() {
     >
       {/* Background Image */}
       <Image
-        src="/assets/hero_section.webp"
+        src="/assets/hero-industria.webp"
         alt=""
         fill
         sizes="100vw"
