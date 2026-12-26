@@ -2,6 +2,7 @@
 
 import Logo from "./Logo";
 import AnimateOnScroll from "./AnimateOnScroll";
+import { contactLink, navLinks } from "@/lib/navigation";
 
 export default function Footer() {
   return (
@@ -20,51 +21,13 @@ export default function Footer() {
           <AnimateOnScroll animation="fade-in-up" delay={100}>
             <h3 className="text-lg font-semibold mb-6">Navegación</h3>
             <ul className="space-y-3 text-white/60 text-sm">
-              <li>
-                <a href="#inicio" className="hover:text-white transition-colors">
-                  Inicio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#nosotros"
-                  className="hover:text-white transition-colors"
-                >
-                  Nosotros
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#industrias"
-                  className="hover:text-white transition-colors"
-                >
-                  Industrias
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#partners"
-                  className="hover:text-white transition-colors"
-                >
-                  Partners
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#seminario"
-                  className="hover:text-white transition-colors"
-                >
-                  Seminario
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contacto"
-                  className="hover:text-white transition-colors"
-                >
-                  Contacto
-                </a>
-              </li>
+              {[...navLinks, contactLink].map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="hover:text-white transition-colors">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </AnimateOnScroll>
 
