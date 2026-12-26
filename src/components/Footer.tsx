@@ -13,8 +13,7 @@ export default function Footer() {
             <div className="text-white/60 text-sm leading-relaxed">
               Inversiones Industriales Ibarra.
               <br />
-              Compromiso con la excelencia industrial y el desarrollo
-              tecnológico desde hace más de 25 años.
+              Representantes de fabricantes industriales internacionales.
             </div>
           </AnimateOnScroll>
 

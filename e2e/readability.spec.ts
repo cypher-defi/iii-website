@@ -26,7 +26,7 @@ test("AC-001 AC-002 all 17 partner tiles are present; the footer shows the curre
   page,
 }) => {
   await page.goto("/");
-  const partners = page.getByRole("region", { name: "Representaciones de Clase Mundial" });
+  const partners = page.getByRole("region", { name: "Empresas que representamos" });
   await expect(partners.getByRole("link")).toHaveCount(PARTNERS.length);
   for (const name of PARTNERS) {
     // Each link's accessible name is "<name> (abre en una pestaña nueva)"; logos are alt="".

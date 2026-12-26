@@ -39,6 +39,17 @@ test.beforeEach(async ({ page }) => {
   await waitForHydration(page);
 });
 
+test("C AC-001 the hero CTA \"Hablar con un especialista\" links to #contacto and brings the contact form into view", async ({
+  page,
+}) => {
+  const cta = page.getByRole("link", { name: "Hablar con un especialista", exact: true });
+  await expect(cta).toHaveAttribute("href", "#contacto");
+  await expect(form(page)).not.toBeInViewport();
+  await cta.click();
+  await expect(page).toHaveURL(/#contacto$/);
+  await expect(form(page)).toBeInViewport();
+});
+
 test("AC-005 \"Solicitar catálogo\" pre-fills the form and sends the catalog subject, then the form resets", async ({
   page,
   web3forms,

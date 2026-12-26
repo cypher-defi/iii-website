@@ -13,7 +13,6 @@ interface IndustryBlockProps {
   imageAlt: string;
   reversed?: boolean;
   features?: string[];
-  stats?: { title: string; subtitle: string }[];
   isLast?: boolean;
 }
 
@@ -26,7 +25,6 @@ function IndustryBlock({
   imageAlt,
   reversed = false,
   features,
-  stats,
   isLast = false,
 }: IndustryBlockProps) {
   const contentSection = (
@@ -41,7 +39,7 @@ function IndustryBlock({
         {title}
       </h3>
       <p
-        className={`text-white/60 text-lg leading-relaxed ${features || stats ? "mb-8" : ""}`}
+        className={`text-white/60 text-lg leading-relaxed ${features ? "mb-8" : ""}`}
       >
         {description}
       </p>
@@ -49,28 +47,12 @@ function IndustryBlock({
       {features && (
         <ul className="space-y-3 text-[#EDEDED] font-medium text-sm">
           {features.map((feature, index) => (
-            <li key={index} className="flex items-center gap-3">
-              <Check className="text-[#DA2428] w-4 h-4" strokeWidth={1.5} />
+            <li key={index} className="flex items-start gap-3">
+              <Check className="text-[#DA2428] w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
               {feature}
             </li>
           ))}
         </ul>
-      )}
-
-      {stats && (
-        <div className="grid grid-cols-2 gap-4">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="bg-[#1A1A1A] p-4 border border-[#333] rounded-xl"
-            >
-              <span className="block text-2xl font-semibold text-white mb-1">
-                {stat.title}
-              </span>
-              <span className="text-xs text-white/60">{stat.subtitle}</span>
-            </div>
-          ))}
-        </div>
       )}
     </AnimateOnScroll>
   );
@@ -114,50 +96,52 @@ function IndustryBlock({
 const industries = [
   {
     id: "industria-cal",
-    tag: "Ingeniería y Diseño",
+    tag: "Ingeniería y diseño",
     title: "Industria de Cal",
     description:
-      "A través de nuestras empresas representadas ofrecemos servicios de ingeniería, diseño y consultoría para plantas de cal, asegurando que cada solución se adapte perfectamente a los requisitos de nuestros clientes.",
+      "A través de las empresas que representamos, ofrecemos ingeniería, diseño y consultoría para plantas de cal, adaptados a los requisitos de cada cliente.",
     imageSrc: "/assets/industria_cal.webp",
     imageAlt:
       "Planta de cal con torres de hornos verticales revestidas en chapa metálica, silos y cintas transportadoras junto a una cantera a cielo abierto al atardecer",
-    features: [
-      "Consultoría especializada",
-      "Adaptación de requisitos",
-      "Experiencia comprobada",
-    ],
   },
   {
     id: "industria-cobre",
-    tag: "Procesos Hidrometalúrgicos",
+    tag: "Fusión, conversión e hidrometalurgia",
     title: "Industria del Cobre",
     description:
-      "Soluciones de alto nivel para todos los procesos asociados a la producción de cobre, abarcando etapas de fusión, conversión y procesos hidrometalúrgicos. Garantizamos eficiencia y confiabilidad.",
+      "Soluciones para cada etapa de la producción de cobre: fusión, conversión y procesos hidrometalúrgicos.",
     imageSrc: "/assets/industria_cobre.webp",
     imageAlt:
       "Convertidor de cobre en una fundición vertiendo metal fundido incandescente en una olla, con chispas y estructuras de acero alrededor",
     reversed: true,
-    stats: [
-      { title: "Fusión", subtitle: "Optimización de etapas" },
-      { title: "Conversión", subtitle: "Resultados óptimos" },
-    ],
   },
   {
     id: "industria-cemento",
-    tag: "Materiales Antiabrasivos",
+    tag: "Equipos, refractarios y monitoreo",
     title: "Industria del Cemento",
     description:
-      "Amplia gama de soluciones incluyendo quemadores de alta eficiencia, refractarios para los equipos, ingeniería, equipos y sistemas para transporte, almacenamiento y manejo de materiales, componentes y partes de fundición de acero, sistemas de dosificación y alimentación de materiales, equipos y sistemas de muestreo, cadenas industriales de acero, sistemas de medición y monitoreo térmico, soluciones para protección contra el desgaste, tecnologías de mantenimiento predictivo y monitoreo industrial, etc.",
+      "Una amplia gama de equipos, materiales e ingeniería para plantas de cemento:",
     imageSrc: "/assets/industria_cemento.webp",
     imageAlt:
       "Horno rotatorio de una planta de cemento sobre pilares de hormigón junto a la torre de precalentamiento de estructura verde",
+    features: [
+      "Quemadores de alta eficiencia",
+      "Refractarios para los equipos",
+      "Transporte, almacenamiento y manejo de materiales",
+      "Componentes y piezas de fundición de acero",
+      "Dosificación, alimentación y muestreo de materiales",
+      "Cadenas industriales de acero",
+      "Medición y monitoreo térmico",
+      "Protección contra el desgaste",
+      "Mantenimiento predictivo y monitoreo industrial",
+    ],
   },
   {
     id: "industria-acero",
-    tag: "Infraestructura",
+    tag: "Refractarios y electrodos",
     title: "Industria del Acero",
     description:
-      "Productos esenciales como refractarios para hornos, cucharas, electrodos de grafito y placas exotérmicas. Aseguramos la continuidad y calidad en la obtención de este metal fundamental para el desarrollo.",
+      "Refractarios para hornos y cucharas, electrodos de grafito y placas exotérmicas para la producción de acero.",
     imageSrc: "/assets/industria_acero.webp",
     imageAlt:
       "Horno eléctrico de una acería con electrodos de grafito y acero fundido incandescente lanzando chispas dentro de la nave industrial",

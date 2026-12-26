@@ -11,7 +11,7 @@ export default function AboutSection() {
           <div className="lg:col-span-4">
             <AnimateOnScroll animation="fade-in-up">
               <h2 className="text-3xl md:text-4xl font-semibold tracking-tight leading-none mb-8 text-[#0E0E0E]">
-                Liderazgo basado en la excelencia.
+                Fabricantes líderes, cerca de su operación.
               </h2>
             </AnimateOnScroll>
           </div>
@@ -19,16 +19,13 @@ export default function AboutSection() {
             <AnimateOnScroll animation="fade-in-up" delay={100}>
               <div className="text-lg md:text-xl text-[#0E0E0E] leading-relaxed">
                 <p className="mb-8">
-                  Somos una empresa que representa a un conjunto destacado de
-                  compañías de reconocido prestigio en sus respectivos rubros,
-                  abarcando sectores estratégicos como el acero, cobre, cemento,
-                  cal, y la industria petroquímica.
+                  Representamos a compañías de reconocido prestigio en acero,
+                  cobre, cemento, cal e industria petroquímica.
                 </p>
                 <p className="text-[#6B6B6B]">
-                  A lo largo de más de 25 años de presencia en el mercado nacional
-                  e internacional, hemos consolidado una posición de liderazgo
-                  basada en la excelencia, la confiabilidad y el compromiso con
-                  nuestros clientes.
+                  En más de 25 años en el mercado nacional e internacional, hemos
+                  construido relaciones basadas en la confiabilidad y el
+                  compromiso con nuestros clientes.
                 </p>
               </div>
             </AnimateOnScroll>
@@ -58,11 +55,11 @@ export default function AboutSection() {
                     <Layers className="w-7 h-7" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">
-                    Integración Tecnológica
+                    Integración tecnológica
                   </h3>
                   <p className="text-[#6B6B6B] leading-relaxed text-sm">
-                    Capacidad de integrar tecnologías, servicios y productos de
-                    alta calidad representando a empresas líderes globales.
+                    Integramos tecnologías, servicios y productos de las empresas
+                    que representamos.
                   </p>
                 </div>
               </AnimateOnScroll>
@@ -71,10 +68,10 @@ export default function AboutSection() {
                   <div className="mb-4 text-[#DA2428]">
                     <Globe className="w-7 h-7" strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">Puente Global</h3>
+                  <h3 className="text-lg font-semibold mb-2">Puente global</h3>
                   <p className="text-[#6B6B6B] leading-relaxed text-sm">
-                    Objetivo de seguir siendo un puente confiable entre la
-                    industria local y las mejores soluciones internacionales.
+                    Un puente confiable entre la industria local y las mejores
+                    soluciones internacionales.
                   </p>
                 </div>
               </AnimateOnScroll>
