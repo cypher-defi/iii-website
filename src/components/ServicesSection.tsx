@@ -52,21 +52,21 @@ const services = [
     imageAlt: "Cucharas de Cobre",
     title: "Cucharas de Cobre",
     description:
-      "Servicios personalizados que se adaptan a las necesidades específicas para optimizar el proceso industrial.",
+      "Cucharas para el manejo de cobre fundido, adaptadas a las necesidades de cada proceso.",
   },
   {
     imageSrc: "/assets/clinker.webp",
     imageAlt: "Horno de Clinker",
     title: "Horno de Clinker",
     description:
-      "Materiales refractarios diseñados para resistir altas temperaturas y condiciones extremas en industrias.",
+      "Materiales refractarios para hornos de clínker, diseñados para altas temperaturas y condiciones extremas.",
   },
   {
     imageSrc: "/assets/horno_electrico.webp",
     imageAlt: "Asesoría Técnica",
     title: "Asesoría Técnica",
     description:
-      "Equipo de expertos disponible para proveer consejo y soporte técnico en la selección de materiales.",
+      "Especialistas que lo asesoran en la selección de materiales y le dan soporte técnico.",
   },
 ];
 

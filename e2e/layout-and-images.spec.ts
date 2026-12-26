@@ -1,7 +1,7 @@
 import type { Locator } from "@playwright/test";
 import { expect, test, waitForHydration } from "./fixtures";
 
-const STAT_LABELS = ["Empresas Internacionales", "Días de Presentaciones Técnicas", "Años de Liderazgo Sectorial"];
+const STAT_LABELS = ["Empresas Internacionales", "Días de Presentaciones Técnicas"];
 
 test.describe("390px viewport", () => {
   test.use({ viewport: { width: 390, height: 844 } });

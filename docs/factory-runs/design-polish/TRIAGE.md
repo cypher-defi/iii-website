@@ -106,3 +106,21 @@ tests; 1 constant updated).
 
 **Was the path right?** Yes. The light path at smoke-suite scale was proportionate: one builder,
 one review round, and before/after screenshots for the operator.
+
+## After the build (ticket C, 2026-12-26)
+**Files actually changed:** 10 components plus `layout.tsx`, 4 e2e specs (1 new test), and the hero
+photo, cropped and renamed.
+
+**Issues caught along the way**
+- *Operator, before building:* the company serves other countries too, not only Chile. The hero,
+  About, footer and metadata copy was made geographically generic before any code was written.
+- *Screenshot comparison:* the mobile hero's dark strip turned out to be letterbox bars baked into
+  `hero_section.webp`. It was cropped to 1024×733 and renamed to `hero-industria.webp`, because
+  Next's optimized-image cache kept serving the old file under the same URL.
+- *Main session:* a staged `git mv` leaked into the docs commit. The unpushed commits were rebuilt
+  cleanly before review.
+- *Contract review, round 1:* 0 defects. 1 scope note: the mobile menu label "Chile" predates C and
+  was left as a location tag.
+
+**Was the path right?** Yes. Putting the copy table in the brief (current vs proposed, approved
+word for word) let the operator correct the positioning before a single file changed.

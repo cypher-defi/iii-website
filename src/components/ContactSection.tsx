@@ -59,12 +59,11 @@ export default function ContactSection() {
         <div className="lg:col-span-5">
           <AnimateOnScroll animation="fade-in-up">
             <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-[#0E0E0E] mb-8">
-              Contáctanos
+              Contáctenos
             </h2>
             <p className="text-lg text-[#6B6B6B] leading-relaxed mb-12">
-              Los invitamos a ponerse en contacto para conocer nuestras
-              soluciones, recibir asesoría especializada o explorar nuevas
-              oportunidades de colaboración.
+              Escríbanos para conocer nuestras soluciones, pedir asesoría
+              técnica o solicitar el catálogo.
             </p>
           </AnimateOnScroll>
 

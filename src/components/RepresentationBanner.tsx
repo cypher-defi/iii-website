@@ -145,12 +145,11 @@ export default function RepresentationBanner() {
               id='partners-heading'
               className='text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4'
             >
-              Representaciones de Clase Mundial
+              Empresas que representamos
             </h2>
             <p className='text-white/60 max-w-2xl mx-auto'>
-              Conectamos la industria local con las mejores soluciones
-              internacionales a través de alianzas estratégicas con líderes
-              globales.
+              17 fabricantes internacionales de refractarios, equipos e
+              ingeniería.
             </p>
           </div>
         </AnimateOnScroll>
@@ -161,16 +160,6 @@ export default function RepresentationBanner() {
             {partners.map((p) => (
               <PartnerTile key={p.name} {...p} />
             ))}
-          </div>
-        </AnimateOnScroll>
-
-        <AnimateOnScroll animation='fade-in-up' delay={300}>
-          <div className='mt-16 pt-8 border-t border-white/10 text-center'>
-            <p className='text-white/60 text-sm'>
-              Más de{" "}
-              <span className='text-brand-red-on-dark font-semibold'>25 años</span>{" "}
-              construyendo relaciones comerciales duraderas
-            </p>
           </div>
         </AnimateOnScroll>
       </div>

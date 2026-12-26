@@ -11,7 +11,7 @@ const inter = Inter({
 
 const title = "Inversiones Industriales Ibarra | Soluciones de Ingeniería";
 const description =
-  "Materiales industriales para altas temperaturas, compraventa y soluciones de ingeniería de clase mundial.";
+  "Representamos a 17 empresas internacionales de refractarios, equipos e ingeniería para acero, cobre, cemento y cal.";
 const ogImage = {
   url: "/assets/og-image.jpg",
   width: 1024,

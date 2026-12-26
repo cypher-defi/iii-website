@@ -18,7 +18,6 @@ const photos = [
 const stats = [
   { value: "17", label: "Empresas Internacionales" },
   { value: "2", label: "Días de Presentaciones Técnicas" },
-  { value: "25+", label: "Años de Liderazgo Sectorial" },
 ];
 
 export default function SeminarySection() {
@@ -72,7 +71,7 @@ export default function SeminarySection() {
             </AnimateOnScroll>
 
             <AnimateOnScroll animation="fade-in-up" delay={200}>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 pt-8 border-t border-[#EDEDED]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 pt-8 border-t border-[#EDEDED]">
                 {stats.map((stat, i) => (
                   <div key={i} className="flex items-baseline gap-4 min-w-0 sm:block">
                     <div className="shrink-0 w-16 sm:w-auto text-3xl font-semibold text-[#DA2428] tracking-tight sm:mb-1">

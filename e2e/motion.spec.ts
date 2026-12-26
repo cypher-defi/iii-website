@@ -1,6 +1,6 @@
 import { blockWeb3Forms, expect, test, waitForHydration } from "./fixtures";
 
-const REVEAL_COUNT = 37;
+const REVEAL_COUNT = 36;
 
 test.use({ reducedMotion: "no-preference" });
 
